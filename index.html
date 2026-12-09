@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة بحثية - تنسيق وتفاعل</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+      background-color: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.8;
+      padding: 24px;
+      transition: background-color 0.3s ease;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      color: #1e3a8a;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    section {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      color: #0f766e;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-welcome {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-theme {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+
+    #welcomeBox {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      border-right: 4px solid #1d4ed8;
+      color: #1e3a8a;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>عنوان البحث: تطبيقات الإنترنت وتطوير صفحات الويب</h1>
+      <p class="subtitle">تقديم: أمنية — الفرقة الثانية (نظم معلومات إدارية)</p>
+    </header>
+
+    <section>
+      <h2>مقدمة البحث</h2>
+      <p>
+        تُعد تقنيات الويب الحديثة حجر الأساس لبناء المنصات الإلكترونية التفاعلية، حيث تتكامل
+        <strong>HTML</strong> لبناء الهيكل، و<strong>CSS</strong> لتنسيق المظهر البصري، و<strong>JavaScript</strong>
+        لإضافة التفاعل والحيوية للمستخدم.
+      </p>
+    </section>
+
+    <section>
+      <h2>أهمية التنسيق والتفاعل</h2>
+      <p>
+        يساعد التنسيق الجيد على وضوح القراءة وسهولة التنقل بين الأقسام، بينما تجعل العناصر التفاعلية
+        الصفحة أكثر استجابة وعملية للزائر.
+      </p>
+
+      <div class="actions">
+        <button class="btn-welcome" id="welcomeBtn">اضغطي هنا لرسالة الترحيب</button>
+        <button class="btn-theme" id="themeBtn">تغيير لون الخلفية</button>
+      </div>
+
+      <div id="welcomeBox"></div>
+    </section>
+  </div>
+
+  <script>
+    const welcomeBtn = document.getElementById("welcomeBtn");
+    const welcomeBox = document.getElementById("welcomeBox");
+    const themeBtn = document.getElementById("themeBtn");
+
+    welcomeBtn.addEventListener("click", function () {
+      welcomeBox.style.display = "block";
+      welcomeBox.textContent = "أهلاً بكِ في صفحتي البحثية التفاعلية! يسعدني تصفحكِ للمحتوى.";
+    });
+
+    let altBg = false;
+    themeBtn.addEventListener("click", function () {
+      altBg = !altBg;
+      document.body.style.backgroundColor = altBg ? "#fef3c7" : "#f4f7fb";
+    });
+  </script>
+</body>
+  </html>
